@@ -19,7 +19,18 @@ repositories {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// M4: JPA = Objekte automatisch per SQL in der Datenbank speichern (ORM mit Hibernate)
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	// M4: Validation = Eingaben prüfen (@NotBlank, @Size, @Positive)
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// M4: Treiber, damit Java mit PostgreSQL reden kann
+	runtimeOnly 'org.postgresql:postgresql'
+	// Lombok schreibt Getter, Setter und Konstruktoren beim Kompilieren automatisch
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	// Tests laufen mit einer kleinen Datenbank im Arbeitsspeicher (H2), nicht mit der echten auf Render
+	testRuntimeOnly 'com.h2database:h2'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

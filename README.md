@@ -18,7 +18,26 @@ Projekt im Modul **Webtechnologien**, HTW Berlin, WiSe 2026/27.
 - Entity `Gericht` mit den Attributen `name` und `kcal`
 - GET-Route `/gerichte`, die eine Liste von Beispiel-Gerichten als JSON zurückgibt
 
+## Stand Milestone 4
+
+- Gerichte werden in einer PostgreSQL-Datenbank auf Render gespeichert (Spring Data JPA)
+- Aufbau: `GerichtController` (REST) → `GerichtService` → `GerichtRepository` (Datenbank)
+- `GET /gerichte` gibt alle gespeicherten Gerichte zurück
+- `POST /gerichte` speichert ein neues Gericht, z. B. `{"name": "Phở Bò", "kcal": 450}`
+  - Antwort `201 Created` mit dem gespeicherten Gericht und seiner `id`
+  - Antwort `400 Bad Request`, wenn der Name leer ist oder die Kalorien nicht größer als 0 sind (Validation)
+
 ## Starten
+
+Das Backend braucht drei Umgebungsvariablen für die Datenbank (nie ins Repository schreiben!):
+
+| Variable | Beispiel |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://<hostname>:5432/<datenbankname>` |
+| `DB_USER` | Benutzername der Datenbank |
+| `DB_PASSWORD` | Passwort der Datenbank |
+
+Auf Render stehen sie beim Web Service unter „Environment“, lokal z. B. in der IntelliJ-Run-Configuration.
 
 ```bash
 ./gradlew bootRun
@@ -26,6 +45,12 @@ Projekt im Modul **Webtechnologien**, HTW Berlin, WiSe 2026/27.
 
 Danach im Browser: `http://localhost:8080/gerichte`
 
+Tests (laufen mit einer H2-Datenbank im Arbeitsspeicher, brauchen keine Umgebungsvariablen):
+
+```bash
+./gradlew test
+```
+
 ## Tech-Stack
 
-Java 25 · Spring Boot 4.1 · Gradle
+Java 25 · Spring Boot 4.1 · Gradle · Spring Data JPA · PostgreSQL (Render) · Lombok · Bean Validation
