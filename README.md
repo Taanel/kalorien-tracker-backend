@@ -24,7 +24,7 @@ Hinweis: Render (kostenlos) schläft nach einer Pause ein, der erste Aufruf kann
 ## Stand Milestone 1
 
 - Entity `Gericht` mit den Attributen `name` und `kcal`
-- GET-Route `/gerichte`, die eine Liste von Beispiel-Gerichten als JSON zurückgibt
+- GET-Route `/gerichte`, die eine Liste von Beispiel-Gerichten als JSON zurückgibt (seit Milestone 4 kommen die Gerichte aus der Datenbank, siehe unten)
 
 ## Stand Milestone 4
 
@@ -33,7 +33,7 @@ Hinweis: Render (kostenlos) schläft nach einer Pause ein, der erste Aufruf kann
 - `GET /gerichte` gibt alle gespeicherten Gerichte zurück
 - `POST /gerichte` speichert ein neues Gericht, z. B. `{"name": "Phở Bò", "kcal": 450}`
   - Antwort `201 Created` mit dem gespeicherten Gericht und seiner `id`
-  - Antwort `400 Bad Request`, wenn der Name leer ist oder die Kalorien nicht größer als 0 sind (Validation)
+  - Antwort `400 Bad Request`, wenn der Name leer oder länger als 100 Zeichen ist oder die Kalorien nicht größer als 0 sind (Validation)
 
 ## Starten
 
