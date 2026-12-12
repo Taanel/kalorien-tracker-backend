@@ -13,6 +13,14 @@ Projekt im Modul **Webtechnologien**, HTW Berlin, WiSe 2026/27.
 
 Übung: 2. Zug, 2. Gruppe (Mo 13:45)
 
+## Live auf Render
+
+- Backend-API: https://kalorien-tracker-backend-45tu.onrender.com/gerichte
+- Frontend: https://kalorien-tracker-frontend-z76n.onrender.com
+- Zugehöriges Frontend-Repository: https://github.com/Taanel/kalorien-tracker-frontend
+
+Hinweis: Render (kostenlos) schläft nach einer Pause ein, der erste Aufruf kann bis zu 1 Minute dauern.
+
 ## Stand Milestone 1
 
 - Entity `Gericht` mit den Attributen `name` und `kcal`
